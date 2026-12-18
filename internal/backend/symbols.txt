@@ -1,0 +1,21 @@
+# Objective-C messages argos sends on macOS, one per line: <Class> <+|-><selector>
+# ('+' class method, '-' instance method). github.com/timzifer/appkit/cmd/objcgen
+# turns this list into zsymbols_darwin.go; Start verifies every line against the
+# running system before the first message goes out.
+#
+# Regenerate after editing: go generate ./internal/backend
+
+NSObject +alloc
+NSObject -init
+NSObject -release
+
+NSWorkspace +sharedWorkspace
+NSWorkspace -notificationCenter
+
+NSNotificationCenter -addObserver:selector:name:object:
+NSNotificationCenter -removeObserver:
+NSNotificationCenter -postNotificationName:object:
+
+NSDistributedNotificationCenter +defaultCenter
+NSDistributedNotificationCenter -addObserver:selector:name:object:suspensionBehavior:
+NSDistributedNotificationCenter -postNotificationName:object:userInfo:deliverImmediately:
