@@ -1,0 +1,45 @@
+name: Bug report
+description: An event is missing, duplicated, late or wrong, or Watch fails.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Which event did you expect, and what did argos report instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: >
+        What you did on the machine (close the lid, lock the screen, ...) and
+        the output of `go run ./examples/watch`, if possible.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: argos version
+      placeholder: v0.1.0 or a commit
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Version, and on Linux the desktop environment and screen locker.
+      placeholder: macOS 26.2 / Windows 11 24H2 / Fedora 43, GNOME 49
+    validations:
+      required: true
+  - type: input
+    id: go
+    attributes:
+      label: Go version and architecture
+      placeholder: go1.26.0 darwin/arm64
+  - type: textarea
+    id: host
+    attributes:
+      label: Host toolkit (macOS)
+      description: What drives the main run loop? appkit/mainthread.Run, systray, Fyne, Wails, ...
