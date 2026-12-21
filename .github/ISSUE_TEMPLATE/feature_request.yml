@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new event, platform or API change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: For a new event, which system notification would provide it on each platform?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

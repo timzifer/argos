@@ -1,5 +1,15 @@
 # argos
 
+<p align="center">
+  <img src="docs/images/gopher.png" alt="argos gopher" width="200">
+</p>
+
+[![CI](https://github.com/timzifer/argos/actions/workflows/ci.yml/badge.svg)](https://github.com/timzifer/argos/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/timzifer/argos.svg)](https://pkg.go.dev/github.com/timzifer/argos)
+[![Release](https://img.shields.io/github/v/release/timzifer/argos?sort=semver)](https://github.com/timzifer/argos/releases)
+[![Go version](https://img.shields.io/github/go-mod/go-version/timzifer/argos)](go.mod)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 argos tells a Go program when the system goes to sleep and wakes up, when the
 displays turn off and on, when the session is locked and unlocked, and when the
 screen saver starts and stops. It works on macOS, Windows and Linux, without cgo.
@@ -102,6 +112,12 @@ dbus-run-session -- go test ./...         # Linux: with a session bus
 The tests post the system's notifications to argos itself (Windows: messages
 to its window; macOS: NSWorkspace notifications in-process and distributed
 notifications under test names, so no other application sees a fake lock).
+
+## Contributing
+
+Bug reports and pull requests are welcome, see
+[CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, see
+[SECURITY.md](SECURITY.md).
 
 ## License
 
