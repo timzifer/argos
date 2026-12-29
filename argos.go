@@ -26,8 +26,8 @@
 //
 // The events come from NSWorkspace and NSDistributedNotificationCenter, both
 // delivered on the main run loop. argos does not drive the loop itself: it
-// relies on github.com/timzifer/appkit, which decides who does
-// (appkit/mainthread.Run, a host toolkit such as Fyne or Wails, or a host
+// relies on github.com/timzifer/go-macapp, which decides who does
+// (macapp/mainthread.Run, a host toolkit such as Fyne or Wails, or a host
 // pump). Watch works in any order with that, before or after the loop
 // starts; events arrive once it runs.
 //

@@ -12,13 +12,13 @@ import (
 
 	pobjc "github.com/ebitengine/purego/objc"
 
-	"github.com/timzifer/appkit/mainthread"
-	"github.com/timzifer/appkit/objc"
+	"github.com/timzifer/go-macapp/mainthread"
+	objc "github.com/timzifer/go-objc"
 )
 
 func init() { runtime.LockOSThread() }
 
-// TestMain drives the main run loop with appkit's Run: notifications reach
+// TestMain drives the main run loop with go-macapp's Run: notifications reach
 // their observers through it.
 func TestMain(m *testing.M) {
 	// Never post the real lock and screen saver names: every application on

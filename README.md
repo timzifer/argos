@@ -8,7 +8,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/timzifer/argos.svg)](https://pkg.go.dev/github.com/timzifer/argos)
 [![Release](https://img.shields.io/github/v/release/timzifer/argos?sort=semver)](https://github.com/timzifer/argos/releases)
 [![Go version](https://img.shields.io/github/go-mod/go-version/timzifer/argos)](go.mod)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 argos tells a Go program when the system goes to sleep and wakes up, when the
 displays turn off and on, when the session is locked and unlocked, and when the
@@ -60,11 +60,11 @@ shortly before the machine sleeps, so keep the work it triggers short.
 ### macOS: the main run loop
 
 The notifications arrive on the main run loop, and a process has only one.
-argos does not drive it; [appkit](https://github.com/timzifer/appkit) decides
+argos does not drive it; [go-macapp](https://github.com/timzifer/go-macapp) decides
 who does, so argos works next to a tray icon
 ([systray](https://github.com/timzifer/systray)), an embedded browser or a
 toolkit such as Fyne or Wails, in any order. A program without such a host
-hands the main thread to appkit:
+hands the main thread to go-macapp:
 
 ```go
 func init() { runtime.LockOSThread() } // the loop needs the main thread
@@ -121,4 +121,4 @@ Bug reports and pull requests are welcome, see
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE).
+[MIT](LICENSE)

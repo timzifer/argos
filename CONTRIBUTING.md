@@ -44,7 +44,7 @@ done
 | `examples/watch` | prints every event until Ctrl-C |
 
 `internal/backend/zsymbols_darwin.go` is generated from `symbols.txt` by
-`go generate ./...` (appkit's `objcgen`); commit both. CI fails if they
+`go generate ./...` (`objcgen` of go-objc); commit both. CI fails if they
 are out of date.
 
 ## Pull requests
@@ -57,6 +57,6 @@ are out of date.
   golangci-lint on macOS, Windows and Linux, plus govulncheck.
 * Update `README.md` and the package documentation when you change behavior.
 * By contributing you agree that your contribution is licensed under the
-  [Apache License 2.0](LICENSE).
+  [MIT License](LICENSE).
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
