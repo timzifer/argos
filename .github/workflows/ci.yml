@@ -12,13 +12,30 @@ permissions:
   contents: read
 
 jobs:
+  # "test (macos)" runs on Intel and is a required check. Apple silicon runners are often not to be had: GitHub
+  # then cancels the job after 15 minutes. So that job is optional, and its failure does not fail the workflow.
   test:
+    name: ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        include:
+          - name: test (macos)
+            os: macos-26-intel
+            optional: false
+          - name: test (macos-latest, optional)
+            os: macos-latest
+            optional: true
+          - name: test (windows-latest)
+            os: windows-latest
+            optional: false
+          - name: test (ubuntu-latest)
+            os: ubuntu-latest
+            optional: false
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    continue-on-error: ${{ matrix.optional }}
+    # The timeout also counts the wait for a macOS runner.
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -44,7 +61,7 @@ jobs:
           dbus-run-session -- go test -race -count=1 ./...
 
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -64,11 +81,22 @@ jobs:
             echo "::endgroup::"
           done
 
+  # Linux looks at the macOS build through GOOS=darwin, so that no Mac is needed.
   lint:
+    name: ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        include:
+          - name: lint (macos)
+            os: ubuntu-latest
+            goos: darwin
+          - name: lint (windows-latest)
+            os: windows-latest
+            goos: windows
+          - name: lint (ubuntu-latest)
+            os: ubuntu-latest
+            goos: linux
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -77,6 +105,9 @@ jobs:
         with:
           go-version-file: go.mod
       - uses: golangci/golangci-lint-action@v9
+        env:
+          GOOS: ${{ matrix.goos }}
+          CGO_ENABLED: "0"
         with:
           version: v2.15
 
