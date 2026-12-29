@@ -10,7 +10,7 @@ import (
 	"github.com/ebitengine/purego"
 	pobjc "github.com/ebitengine/purego/objc"
 
-	"github.com/timzifer/appkit/objc"
+	objc "github.com/timzifer/go-objc"
 )
 
 const (

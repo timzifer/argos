@@ -44,7 +44,7 @@ done
 | `examples/watch` | prints every event until Ctrl-C |
 
 `internal/backend/zsymbols_darwin.go` is generated from `symbols.txt` by
-`go generate ./...` (appkit's `objcgen`); commit both. CI fails if they
+`go generate ./...` (`objcgen` of go-objc); commit both. CI fails if they
 are out of date.
 
 ## Pull requests
