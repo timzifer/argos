@@ -113,6 +113,18 @@ The tests post the system's notifications to argos itself (Windows: messages
 to its window; macOS: NSWorkspace notifications in-process and distributed
 notifications under test names, so no other application sees a fake lock).
 
+## Related modules
+
+Small modules for desktop programs in Go. Each can be used on its own, builds without cgo and is under MIT.
+
+| Module | What |
+|---|---|
+| [systray](https://github.com/timzifer/systray) | A system tray icon with a menu, for macOS and Windows |
+| [keryx](https://github.com/timzifer/keryx) | Desktop notifications |
+| [go-macapp](https://github.com/timzifer/go-macapp) | Your program as macOS sees it: `NSApp`, main loop, menus, bundle, start at login |
+| [go-mactrust](https://github.com/timzifer/go-mactrust) | Secure Enclave, keychain, socket peers and code signatures on macOS |
+| [go-objc](https://github.com/timzifer/go-objc) | The Objective-C runtime: checked binding tables, classes made in Go |
+
 ## Contributing
 
 Bug reports and pull requests are welcome, see
