@@ -57,6 +57,6 @@ are out of date.
   golangci-lint on macOS, Windows and Linux, plus govulncheck.
 * Update `README.md` and the package documentation when you change behavior.
 * By contributing you agree that your contribution is licensed under the
-  [Apache License 2.0](LICENSE).
+  [MIT License](LICENSE).
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).

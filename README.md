@@ -8,7 +8,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/timzifer/argos.svg)](https://pkg.go.dev/github.com/timzifer/argos)
 [![Release](https://img.shields.io/github/v/release/timzifer/argos?sort=semver)](https://github.com/timzifer/argos/releases)
 [![Go version](https://img.shields.io/github/go-mod/go-version/timzifer/argos)](go.mod)
-[![License: MIT](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 argos tells a Go program when the system goes to sleep and wakes up, when the
 displays turn off and on, when the session is locked and unlocked, and when the
